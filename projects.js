@@ -1,0 +1,12 @@
+const ext=['Exterior','Exterior'],int=['Interior','Interior']
+const P=[
+ ['Forest Cabin','Cabaña en el bosque',ext,[[14,15]]],
+ ['Casa Emil','Casa Emil',ext,[[45],[46],[47]]],
+ ['Day to Dusk','Luz de tarde',int,[[66,67],[64,65]]],
+ ['Bold Office','Bold Office',['Workplace','Oficinas'],[[35],[38],[39]]],
+ ['Hermida','Hermida',int,[[30],[28],[29]]],
+ ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43],[44]]],
+ ['Hillside House','Casa en la colina',ext,[[0]]],
+ ['Courtyard House','Casa patio',ext,[[1]]],
+ ['Brick House','Casa de ladrillo',ext,[[18]]]
+]
