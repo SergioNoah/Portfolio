@@ -1,3 +1,9 @@
 # Sergio Villegas · Architectural Visualization
 
-Testing branch: `archviz-preview`. Serve its root with any static HTTP server.
+[Source](https://github.com/SergioNoah/Portfolio/tree/archviz-preview)
+
+![Forest Cabin — portfolio preview](cover.jpg)
+
+## Clay to final render
+
+![Interactive comparison preview](compare.jpg)
