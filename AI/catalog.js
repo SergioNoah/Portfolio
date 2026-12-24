@@ -118,5 +118,28 @@ const aiProjects=[
     ]
    ]
   ]
+ ],
+ [
+  "AI exploration",
+  "AI exploration",
+  [
+   "AI",
+   "AI"
+  ],
+  [
+   [
+    "AI/c9c745498b67357a2b6d"
+   ],
+   [
+    "AI/0818dc6270302ed506a0"
+   ],
+   [
+    "AI/111803548c209cfcd375"
+   ],
+   [
+    "AI/7782da110b7cf54e9dd5"
+   ]
+  ],
+  "AI"
  ]
 ];
