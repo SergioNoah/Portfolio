@@ -80,3 +80,28 @@ html{scroll-behavior:auto}
 @media(max-width:950px){.scene .intro{bottom:calc(15% + 70px);max-width:92vw}#tour header{height:70px;margin-bottom:-70px}}
 @media(max-height:540px){.scene .intro{bottom:23%}}
 @media(prefers-reduced-motion:reduce){#strip{transition:none}}
+
+/* Vertical reveal: the frame opens before the typography settles. */
+@media(prefers-reduced-motion:no-preference){
+ .scene{--arrival:0;--caption:0;--action:0}
+ .scene .picture{
+  clip-path:inset(0 calc(var(--arrival)*15%) 0 round calc(var(--arrival)*min(6vw,80px)));
+  transform:translateY(calc(var(--arrival)*5%));
+ }
+ .scene .picture img{
+  transform:translateY(calc(var(--leave)*12% - var(--arrival)*13%)) scale(calc(1 + var(--arrival)*.42 + var(--leave)*.26));
+ }
+ .scene .picture:after{opacity:calc(.94 - var(--arrival)*.46)}
+ .scene .intro{opacity:1;transform:translateY(calc(var(--leave)*-6vh))}
+ .scene .category{opacity:clamp(0,calc(1 - var(--enter)*2.6),1);transform:translateX(calc(var(--enter)*-9vw))}
+ .scene h1{
+  transform:translateY(calc(var(--caption)*65%));
+  clip-path:inset(-15% -12% calc(var(--caption)*120% - 20%) -12%);
+  opacity:calc(1 - var(--caption)*.65);
+ }
+ .scene h1 em{display:inline-block;transform:translateY(calc(var(--caption)*28%))}
+ .scene .explore{opacity:calc(1 - var(--action));transform:translateY(calc(var(--action)*38px))}
+ .scene .explore:hover{transform:translateX(7px)}
+ .scene:focus-within .intro{--action:0;--caption:0}
+ @media(max-width:700px){.scene .picture{clip-path:inset(0 calc(var(--arrival)*10%) 0 round calc(var(--arrival)*38px))}}
+}
