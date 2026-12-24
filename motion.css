@@ -32,7 +32,7 @@ footer{bottom:3%;padding-top:16px}#play{font-size:12px}.meter{width:10vw;backgro
 .list figure{width:15%;transition:width .6s var(--ease)}
 .list button:hover figure{width:23%}.list .row{flex:1;margin:0!important}
 #about{background:#141512}.up{float:right}#about h2{color:var(--lime)}
-dialog[open]{animation:enter .65s var(--ease)}@keyframes enter{from{clip-path:inset(48% 25% round 10px)}to{clip-path:inset(0)}}
+@keyframes enter{from{clip-path:inset(48% 25% round 10px)}to{clip-path:inset(0)}}
 #split:after{background:var(--lime)}
 @media(max-width:950px),(max-height:640px){
 #strip{left:4vw;bottom:15%;gap:4px}#strip button{width:6vw;height:44px}#strip button:is(:hover,:focus-visible,[aria-pressed=true]){width:15vw;height:50px}
@@ -105,3 +105,12 @@ html{scroll-behavior:auto}
  .scene:focus-within .intro{--action:0;--caption:0}
  @media(max-width:700px){.scene .picture{clip-path:inset(0 calc(var(--arrival)*10%) 0 round calc(var(--arrival)*38px))}}
 }
+.flight{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.flight img{position:absolute;top:0;left:0;transform-origin:0 0;max-width:none}
+.outgoing{position:absolute;inset:0;background:#11120f;overflow:hidden;z-index:2;pointer-events:none}
+.outgoing img{inset:0}
+#stage input{z-index:3}
+dialog .circle[hidden]{display:none}
+#grid.aiOnly:not(.list){grid-template-columns:1fr}
+#grid.aiOnly:not(.list) figure img{aspect-ratio:16/9}
+#filters button:last-child{border:1px solid currentColor}

@@ -15,17 +15,17 @@ const obs=new IntersectionObserver(items=>items.forEach(({target,isIntersecting}
  obs.unobserve(target)
 }),{threshold:.08})
 function updateTools(){
- const cats=[t('All','Todo'),...new Set(P.map(p=>p[2][es]))]
+ const cats=[t('All','Todo'),...new Set(catalog.map(p=>p[2][es]))]
  $('#filters').innerHTML=cats.map((c,m)=>'<button aria-pressed="'+(filter===m)+'">'+c+'</button>').join('')
  $('#filters').querySelectorAll('button').forEach((el,m)=>el.onclick=()=>{filter=m;layout()})
  $('#mode').textContent=list?t('⊞  Grid','⊞  Galería'):t('☰  List','☰  Lista')
- $('#grid').classList.toggle('list',list)
+ $('#grid').classList.toggle('list',list);$('#grid').classList.toggle('aiOnly',cats[filter]==='AI')
  $('#grid').querySelectorAll('button').forEach((el,m)=>{
- el.hidden=filter!==0&&P[m][2][es]!==cats[filter]
+ el.hidden=filter!==0&&catalog[m][2][es]!==cats[filter]
  el.dataset.num=pad(m+1)
  if(!el.dataset.ready){
  el.dataset.ready=1;obs.observe(el)
- const pair=P[m][3][0][1]
+ const pair=catalog[m][3][0][1]
  if(pair!==undefined){
   const overlay=new Image()
   overlay.alt='';overlay.loading='lazy';overlay.src=src(pair);overlay.className='compare'
@@ -155,3 +155,73 @@ for(const type of ['touchstart','pointerdown','keydown','resize','blur','visibil
  window.addEventListener(type,haltGlide,{capture:true,passive:true})
 }
 reduce.addEventListener('change',()=>{haltGlide();syncScene()})
+const stage=$('#stage')
+let generation=0
+function clearMotion(){
+ generation++
+ d.querySelectorAll('.flight,.outgoing').forEach(el=>el.remove())
+ d.getAnimations({subtree:true}).forEach(a=>a.cancel())
+}
+function playMotion(node,frames,duration,delay=0){
+ return node.animate(frames,{duration,delay,easing:'cubic-bezier(.2,.76,.17,1)',fill:'backwards'})
+}
+function expand(source){
+ clearMotion()
+ const single=j>=P.length
+ $('#back').hidden=$('#forward').hidden=single
+ if(reduce.matches)return
+ const box=source.getBoundingClientRect(),to=stage.getBoundingClientRect()
+ const w=source.naturalWidth||box.width,h=source.naturalHeight||box.height
+ const fromScale=Math.max(box.width/w,box.height/h)
+ const fit=Math.min(to.width/w,to.height/h)
+ const x=parseFloat(getComputedStyle(source).objectPosition)/100||.5
+ const startX=box.left+(box.width-w*fromScale)*x,startY=box.top+(box.height-h*fromScale)/2
+ const endX=to.left+(to.width-w*fit)/2,endY=to.top+(to.height-h*fit)/2
+ const flight=document.createElement('div'),img=new Image()
+ flight.className='flight';flight.setAttribute('aria-hidden','true')
+ img.src=source.currentSrc||source.src
+ Object.assign(img.style,{width:w+'px',height:h+'px'})
+ flight.append(img);d.append(flight)
+ const frame=(a,b,s)=>'translate3d('+a+'px,'+b+'px,0) scale('+s+')'
+ const crop='inset('+[box.top,innerWidth-box.right,innerHeight-box.bottom,box.left].map(v=>Math.max(0,v)+'px').join(' ')+')'
+ playMotion(flight,[{clipPath:crop},{clipPath:'inset(0px)'}],820)
+ playMotion(img,[{transform:frame(startX,startY,fromScale)},{offset:.38,transform:frame(endX-w*fit*.075,endY-h*fit*.075,fit*1.15)},{transform:frame(endX,endY,fit)}],1150)
+ playMotion(flight,[{opacity:1},{opacity:0}],300,830).onfinish=()=>flight.remove()
+ playMotion(d,[{backgroundColor:'transparent'},{backgroundColor:'#11120f'}],520)
+ playMotion(stage,[{opacity:0},{opacity:1}],260,550)
+ for(const row of d.querySelectorAll('.row'))playMotion(row,[{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],490,610)
+ revealSplit(780)
+}
+function revealSplit(delay){
+ if($('#top').hidden||reduce.matches)return
+ playMotion($('#top'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 50% 0 0)'}],760,delay)
+ playMotion($('#split'),[{left:'0%',opacity:0},{left:'50%',opacity:1}],760,delay)
+}
+$('input').addEventListener('input',()=>{for(const el of [$('#top'),$('#split')])el.getAnimations().forEach(a=>a.cancel())})
+function travel(dir){
+ clearMotion()
+ const seq=generation
+ const outgoing=document.createElement('div')
+ outgoing.className='outgoing';outgoing.setAttribute('aria-hidden','true')
+ if(!reduce.matches){
+  for(const id of ['#base','#top']){
+   const original=$(id)
+   if(original.hidden)continue
+   const copy=original.cloneNode();copy.removeAttribute('id');outgoing.append(copy)
+  }
+  stage.append(outgoing)
+ }
+ k+=dir
+ if(k<0||k>=P[j][3].length){j=(j+dir+P.length)%P.length;k=dir>0?0:P[j][3].length-1}
+ view()
+ if(reduce.matches)return
+ const incoming=$('#base')
+ Promise.allSettled([incoming.decode(),...($('#top').hidden?[]:[$('#top').decode()])]).then(()=>{
+  if(seq!==generation||!d.open)return
+  const edge=dir>0?'inset(0 100% 0 0)':'inset(0 0 0 100%)'
+  playMotion(outgoing,[{clipPath:'inset(0)',transform:'none'},{clipPath:edge,transform:'translateX('+(-dir*15)+'%) scale(1.14)'}],790).onfinish=()=>outgoing.remove()
+  playMotion(incoming,[{transform:'translateX('+(dir*21)+'%) scale(1.28)'},{transform:'none'}],980)
+  playMotion($('#caption'),[{opacity:0,transform:'translateX('+(dir*50)+'px)'},{opacity:1,transform:'none'}],540)
+  revealSplit(390)
+ })
+}
