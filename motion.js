@@ -16,7 +16,7 @@ const obs=new IntersectionObserver(items=>items.forEach(({target,isIntersecting}
 }),{threshold:.08})
 function updateTools(){
  const cats=[t('All','Todo'),...new Set(catalog.map(p=>p[2][es]))]
- $('#filters').innerHTML=cats.map((c,m)=>'<button aria-pressed="'+(filter===m)+'">'+c+'</button>').join('')
+ $('#filters').innerHTML=cats.map((c,m)=>'<button aria-pressed="'+(filter===m)+'">'+(c==='AI'?'CG / AI':c)+'</button>').join('')
  $('#filters').querySelectorAll('button').forEach((el,m)=>el.onclick=()=>{filter=m;layout()})
  $('#mode').textContent=list?t('⊞  Grid','⊞  Galería'):t('☰  List','☰  Lista')
  $('#grid').classList.toggle('list',list);$('#grid').classList.toggle('aiOnly',cats[filter]==='AI')
