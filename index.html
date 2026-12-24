@@ -23,7 +23,7 @@ function render(){
  $('#role').textContent=t('Sergio Villegas / Senior 3D Artist','Sergio Villegas / Artista 3D sénior')
  $('#selected').textContent=t('Selected work','Selección de obras')
  $('#bio').textContent=t('I create architectural images from the first model to the final grade. My focus is lighting, materials and the way a space changes throughout the day.','Creo imágenes arquitectónicas desde el modelado hasta el ajuste final de color. Me especializo en iluminación, materiales y en mostrar cómo cambia un espacio a lo largo del día.')
- $('#grid').innerHTML=catalog.map((p,n)=>`<button><figure><img loading="lazy" src="${src(p[3][0][0])}" alt=""></figure><div class="row">${p[es]}<small>${n>=P.length&&p[3].length>1?p[3].length+' / ':''}${p[2][es]} ↗</small></div></button>`).join('')
+ $('#grid').innerHTML=catalog.map((p,n)=>`<button><figure><img loading="lazy" src="${src(p[3][0][0])}" alt=""></figure><div class="row">${p[es]}<small>${n>=P.length&&p[3].length>1?p[3].length+' / ':''}${p[2][es]==="AI"?"CG / AI":p[2][es]} ↗</small></div></button>`).join('')
  $('#grid').querySelectorAll('button').forEach((b,n)=>b.onclick=()=>show(n))
  buildScenes()
 }
