@@ -8,5 +8,4 @@ const P=[
  ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43],[44]]],
  ['Hillside House','Casa en la colina',ext,[[0]]],
  ['Courtyard House','Casa patio',ext,[[1]]],
- ['Brick House','Casa de ladrillo',ext,[[18]]]
 ]
