@@ -6,17 +6,24 @@
 </style><link rel="stylesheet" href="motion.css?v=7">
 <main id="tour"><header><a class="brand" href="#tour"><svg width="49" height="36" viewBox="0 0 49 36" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 32L17 4H29L14 32H26L41 4H47"/></svg><strong>Sergio Villegas<span>Architectural Visualization</span></strong></a><nav><a href="#work" id="projects"></a><a href="#about" id="profile"></a><button id="lang">ES</button></nav></header>
 <div id="scenes"></div><div id="controls"><aside id="strip"></aside><footer><a href="#about" id="scroll"></a><div class="rail"><button id="play" class="circle" aria-label="Slideshow">▶</button><div class="meter"><div></div></div><span id="num"></span>　<button class="circle" aria-label="Previous" id="prev">←</button><button class="circle" aria-label="Next" id="next">→</button></div></footer></div></main>
-<section id="work" hidden><button class="circle up" id="exitIndex" aria-label="Close">×</button><small id="role"></small><h2 id="selected"></h2><div id="tools"><div id="filters"></div><button id="mode"></button></div><div id="grid"></div></div></section>
+<section id="work" hidden><button class="circle up" id="exitIndex" aria-label="Close">×</button><button id="indexLang" style="margin-right:16px;border:1px solid;padding:9px;border-radius:50%">EN</button><small id="role"></small><h2 id="selected"></h2><div id="tools"><div id="filters"></div><button id="mode"></button></div><div id="grid"></div></div></section>
 <section id="about"><a class="circle up" href="#tour">↑</a><small>Colombia · Remote</small><h2>Sergio Villegas</h2><p id="bio"></p><div>3ds Max · Corona · V-Ray · Blender · Unreal Engine · D5 Render · Photoshop</div><br><br><a class="pill" href="mailto:sergionoahvillegas@gmail.com">sergionoahvillegas@gmail.com ↗</a></section>
 <dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button id="close" class="circle" aria-label="Close">×</button></div><div id="stage"><img id="base"><img id="top"><div id="split"></div><input type="range" aria-label="Compare" value="50"></div><div id="credit"></div><div class="row"><button class="circle" id="back" aria-label="Previous">←</button><span id="caption"></span><button class="circle" id="forward" aria-label="Next">→</button></div></dialog>
 <script src="AI/catalog.js?v=7"></script><script src="projects.js?v=11"></script><script>
 const $=s=>document.querySelector(s),d=$('dialog'),src=id=>(String(id).startsWith('AI/')?'':'images/')+id+'.webp',pad=n=>String(n).padStart(2,'0')
 let es=1,i=0,j=0,k=0
+try{es=localStorage.getItem('portfolio-language')==='en'?0:1}catch{}
 const t=(en,sp)=>es?sp:en
 const catalog=[...P,...aiProjects,['Patio de Niebla','Patio de Niebla',['AI','AI'],[['patio']]]]
 function render(){
  document.documentElement.lang=t('en','es')
- $('#lang').textContent=t('ES','EN')
+ $('#lang').textContent=$('#indexLang').textContent=t('ES','EN')
+ $('.brand span').textContent=t('Architectural Visualization','Visualización arquitectónica')
+ $('#about small').textContent=t('Colombia · Remote','Colombia · Remoto')
+ document.title='Sergio Villegas — '+$('.brand span').textContent
+ for(const [selector,en,sp] of [['#close,#exitIndex','Close','Cerrar'],['#back,#prev','Previous','Anterior'],['#forward,#next','Next','Siguiente'],['#play','Slideshow','Presentación'],['#stage input','Compare','Comparar']]){
+ document.querySelectorAll(selector).forEach(el=>el.setAttribute('aria-label',t(en,sp)))
+ }
  $('#projects').textContent=t('Index','Índice')
  $('#profile').textContent=t('Profile','Perfil')
  $('#scroll').textContent='↓   '+(i===P.length-1?t('Profile','Perfil'):t('Scroll','Desliza'))
@@ -47,8 +54,12 @@ $('input').oninput=slide
 $('#prev').onclick=$('#back').onclick=()=>move(-1)
 $('#next').onclick=$('#forward').onclick=()=>move(1)
 
-$('#close').onclick=()=>d.close();d.onclose=clearMotion
-$('#lang').onclick=()=>{es=1-es;render()}
+$('#close').onclick=()=>d.close();d.onclose=()=>clearMotion()
+$('#indexLang').onclick=$('#lang').onclick=()=>{
+ stopPlay();haltGlide();es=1-es
+ try{localStorage.setItem('portfolio-language',t('en','es'))}catch{}
+ render()
+}
 document.onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)}
 let x
 let touchY;document.ontouchstart=e=>{touchY=e.touches[0].clientY;x=e.target.tagName==='INPUT'?null:e.touches[0].clientX}
