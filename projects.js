@@ -6,6 +6,6 @@ const P=[
  ['Bold Office','Bold Office',['Workplace','Oficinas'],[[35],[38],[39]]],
  ['Hermida','Hermida',int,[[30],[28],[29],['hermida-2'],['hermida-3'],['hermida-4'],['hermida-1']]],
  ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43]]],
- ['Hillside House','Casa en la colina',ext,[[0]]],
+ ['Hillside House','Casa en la colina',ext,[[0],["rionegro-1",null,["Living room","Sala"]],["rionegro-2",null,["Dining room","Comedor"]],["rionegro-3",null,["Kitchen","Cocina"]],["rionegro-4",null,["Primary bedroom","Habitación principal"]],["rionegro-5",null,["Walk-in closet","Vestidor"]],["rionegro-6",null,["Primary bathroom","Baño principal"]],["rionegro-7",null,["Home office","Estudio"]],["rionegro-8",null,["TV room","Sala de TV"]]]],
  ['Contex','Contex',ext,[[1],['contex-1'],['contex-2'],['contex-3'],['contex-4']]],
 ]
