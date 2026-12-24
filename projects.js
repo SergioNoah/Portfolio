@@ -5,7 +5,7 @@ const P=[
  ['Day to Dusk','Luz de tarde',int,[[66,67],[64,65]]],
  ['Bold Office','Bold Office',['Workplace','Oficinas'],[[35],[38],[39]]],
  ['Hermida','Hermida',int,[[30],[28],[29],['hermida-2'],['hermida-3'],['hermida-4'],['hermida-1']]],
- ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43],[44]]],
+ ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43]]],
  ['Hillside House','Casa en la colina',ext,[[0]]],
  ['Contex','Contex',ext,[[1],['contex-1'],['contex-2'],['contex-3'],['contex-4']]],
 ]

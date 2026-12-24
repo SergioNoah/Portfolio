@@ -9,7 +9,7 @@
 <section id="work" hidden><button class="circle up" id="exitIndex" aria-label="Close">×</button><small id="role"></small><h2 id="selected"></h2><div id="tools"><div id="filters"></div><button id="mode"></button></div><div id="grid"></div></div></section>
 <section id="about"><a class="circle up" href="#tour">↑</a><small>Colombia · Remote</small><h2>Sergio Villegas</h2><p id="bio"></p><div>3ds Max · Corona · V-Ray · Blender · Unreal Engine · D5 Render · Photoshop</div><br><br><a class="pill" href="mailto:sergionoahvillegas@gmail.com">sergionoahvillegas@gmail.com ↗</a></section>
 <dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button id="close" class="circle" aria-label="Close">×</button></div><div id="stage"><img id="base"><img id="top"><div id="split"></div><input type="range" aria-label="Compare" value="50"></div><div id="credit"></div><div class="row"><button class="circle" id="back" aria-label="Previous">←</button><span id="caption"></span><button class="circle" id="forward" aria-label="Next">→</button></div></dialog>
-<script src="AI/catalog.js?v=7"></script><script src="projects.js?v=9"></script><script>
+<script src="AI/catalog.js?v=7"></script><script src="projects.js?v=10"></script><script>
 const $=s=>document.querySelector(s),d=$('dialog'),src=id=>(String(id).startsWith('AI/')?'':'images/')+id+'.webp',pad=n=>String(n).padStart(2,'0')
 let es=1,i=0,j=0,k=0
 const t=(en,sp)=>es?sp:en
@@ -55,8 +55,8 @@ let touchY;document.ontouchstart=e=>{touchY=e.touches[0].clientY;x=e.target.tagN
 document.ontouchend=e=>{let delta=x-e.changedTouches[0].clientX;if(x!==null&&Math.abs(delta)>Math.max(70,Math.abs(touchY-e.changedTouches[0].clientY)*1.4)&&(d.open||scrollY<$('#tour').offsetHeight-innerHeight/2))move(Math.sign(delta))}
 </script><script src="motion.js?v=7.1"></script><script>
 function openLinkedProject(){
- const hash=location.hash;if(!['#hermida','#contex'].includes(hash))return
- const n=P.findIndex(p=>p[0].toLowerCase()===hash.slice(1))
+ const hash=location.hash;if(!['#hermida','#contex','#tatte'].includes(hash))return
+ const n=P.findIndex(p=>p[0].toLowerCase().split(' ')[0]===hash.slice(1))
  if(n<0)return
  if(!indexPanel.hidden)dismiss()
  panels[n].scrollIntoView({behavior:'instant'})
