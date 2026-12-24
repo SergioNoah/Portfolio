@@ -1,6 +1,6 @@
 # Sergio Villegas · Architectural Visualization
 
-[Source](https://github.com/SergioNoah/Portfolio/tree/archviz-preview)
+[**Open interactive portfolio ↗**](https://sergionoah.github.io/Portfolio/) · [Source](https://github.com/SergioNoah/Portfolio/tree/archviz-preview)
 
 ![Forest Cabin — portfolio preview](cover.jpg)
 
