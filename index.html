@@ -3,25 +3,26 @@
 *{box-sizing:border-box}body{margin:0;background:#141512;color:#faf8ef;font:15px Arial,sans-serif}button,a{color:inherit;background:none;border:none;font:inherit;cursor:pointer;text-decoration:none;padding:0}button:hover,a:hover{color:#e3b986}header,nav,.row,footer,.rail{display:flex;align-items:center;justify-content:space-between;gap:2vw}header{position:absolute;z-index:3;width:100%;padding:30px 4vw}strong{font-size:21px;letter-spacing:-1px}small,.tag,nav,footer{font:11px Arial;letter-spacing:.14em;text-transform:uppercase}nav button{text-transform:inherit;letter-spacing:inherit}#hero{height:100svh;min-height:550px;position:relative;overflow:hidden}#cover,#hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#hero:after{content:"";background:linear-gradient(#080a09ab,transparent 28%,transparent 46%,#080904ce);pointer-events:none}.intro,footer{position:absolute;z-index:2;left:4vw;right:4vw}.intro{bottom:17%}footer{bottom:4%;border-top:1px solid #ffffff60;padding-top:20px}h1,h2{font:normal clamp(58px,8vw,155px)/1 Georgia;letter-spacing:-.055em;margin:15px 0 25px}.circle{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff83;font:22px Arial}.circle:hover{background:#faf8ef;color:#171811}.rail{gap:10px}.pill{border:1px solid #fff9;padding:13px 21px;border-radius:50px;display:inline-block}#work,#about{padding:7vw 4vw;background:#edece5;color:#21221e}#grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw 2vw;margin-top:4vw}figure{margin:0;overflow:hidden}figure img{width:100%;aspect-ratio:1.6;object-fit:cover;display:block;transition:transform .8s}button:hover figure img{transform:scale(1.05)}#grid .row{margin-top:15px;font:26px Georgia;text-align:left}#grid small{text-align:right}#about{background:#242620;color:#f4f1e8}p{max-width:700px;font:clamp(20px,2vw,36px)/1.45 Georgia}dialog{padding:0;border:0;background:#11120f;color:white;width:100vw;height:100dvh;max-width:none;max-height:none}dialog[open]{display:flex;flex-direction:column}dialog .row{padding:14px 4vw}#stage{flex:1;min-height:0;position:relative;overflow:hidden}#stage img{position:absolute;width:100%;height:100%;object-fit:contain}#split{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}#split:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;color:black;padding:12px;border-radius:50%}input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}#stage:focus-within{outline:1px solid white}body:has(dialog[open]){overflow:hidden}#credit{color:#dcb888;text-align:center}#credit:empty{display:none}
 @media(max-width:700px){nav{gap:15px;font-size:10px}strong{font-size:17px}#grid{grid-template-columns:1fr;gap:35px}#grid .row{font-size:21px}#work,#about{padding:60px 5vw}.intro{bottom:22%}footer,small,.tag{font-size:10px}footer button:first-child{max-width:43%;text-align:left}dialog .row{font-size:13px}h1{font-size:15vw}.circle{width:39px;height:39px}#credit{font-size:11px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#cover{animation:zoom 14s ease-out both}@keyframes zoom{from{transform:scale(1.055)}}}
-</style>
-<header><strong>Sergio Villegas</strong><nav><a href="#work" id="projects"></a><a href="#about" id="profile"></a><button id="lang">ES</button></nav></header>
-<section id="hero"><img id="cover" src="images/14.webp" alt=""><div class="intro"><span class="tag" id="cat"></span><h1></h1><button class="pill" id="open"></button></div>
-<footer><a href="#work" id="scroll"></a><div class="rail"><span id="num"></span>　<button class="circle" aria-label="Previous" id="prev">←</button><button class="circle" aria-label="Next" id="next">→</button></div></footer></section>
-<section id="work"><small id="role"></small><h2 id="selected"></h2><div id="grid"></div></section>
-<section id="about"><small>Colombia · Remote</small><h2>Sergio Villegas</h2><p id="bio"></p><div>3ds Max · Corona · V-Ray · Blender · Unreal Engine · D5 Render · Photoshop</div><br><br><a class="pill" href="mailto:sergionoahvillegas@gmail.com">sergionoahvillegas@gmail.com ↗</a></section>
+</style><link rel="stylesheet" href="motion.css">
+<header><a class="brand" href="#hero"><svg width="49" height="36" viewBox="0 0 49 36" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 32L17 4H29L14 32H26L41 4H47"/></svg><strong>Sergio Villegas<span>Architectural Visualization</span></strong></a><nav><a href="#work" id="projects"></a><a href="#about" id="profile"></a><button id="lang">ES</button></nav></header>
+<section id="hero"><img id="cover" src="images/14.webp" alt=""><div id="slices"></div><div class="intro"><span class="tag" id="cat"></span><h1></h1><button class="pill" id="open"></button></div>
+<aside id="strip"></aside><footer><a href="#work" id="scroll"></a><div class="rail"><button id="play" class="circle" aria-label="Slideshow">▶</button><div class="meter"><div></div></div><span id="num"></span>　<button class="circle" aria-label="Previous" id="prev">←</button><button class="circle" aria-label="Next" id="next">→</button></div></footer></section>
+<section id="work"><small id="role"></small><h2 id="selected"></h2><div id="tools"><div id="filters"></div><button id="mode"></button></div><div id="grid"></div></div></section>
+<section id="about"><a class="circle up" href="#hero">↑</a><small>Colombia · Remote</small><h2>Sergio Villegas</h2><p id="bio"></p><div>3ds Max · Corona · V-Ray · Blender · Unreal Engine · D5 Render · Photoshop</div><br><br><a class="pill" href="mailto:sergionoahvillegas@gmail.com">sergionoahvillegas@gmail.com ↗</a></section>
 <dialog><div class="row"><strong id="title"></strong><button id="close" class="circle" aria-label="Close">×</button></div><div id="stage"><img id="base"><img id="top"><div id="split"></div><input type="range" aria-label="Compare" value="50"></div><div id="credit"></div><div class="row"><button class="circle" id="back" aria-label="Previous">←</button><span id="caption"></span><button class="circle" id="forward" aria-label="Next">→</button></div></dialog>
 <script src="projects.js"></script><script>
 const $=s=>document.querySelector(s),d=$('dialog'),src=id=>'images/'+id+'.webp',pad=n=>String(n).padStart(2,'0')
 let es=0,i=0,j=0,k=0
 const t=(en,sp)=>es?sp:en
 function hero(n=0){
+ if(n)shutter(n)
  i=(i+n+P.length)%P.length
  let [en,sp,c,views]=P[i],img=$('#cover')
  img.style.objectPosition=i===0?"28% center":"center";img.src=src(views[0][0]);img.alt=t(en,sp)
  $('h1').textContent=img.alt
  $('#cat').textContent='Archviz   /   '+c[es]
  $('#num').textContent=pad(i+1)+'  /  '+pad(P.length)
- $('#open').textContent=t('Explore project','Ver proyecto')+'   ↗'
+ dress();$('#open').textContent=t('Explore project','Ver proyecto')+'   ↗'
 }
 function render(){
  document.documentElement.lang=t('en','es')
@@ -36,10 +37,10 @@ function render(){
  $('#grid').querySelectorAll('button').forEach((b,n)=>b.onclick=()=>show(n))
  hero()
 }
-function show(n){
+function show(n){stopPlay();
  j=n;k=0;view();d.showModal()
 }
-function view(){
+function view(){if(d.open&&!reduce.matches)$("#stage").animate([{opacity:.25,transform:"scale(.975)"},{opacity:1,transform:"scale(1)"}],450);
  let p=P[j],[a,b]=p[3][k]
  $('#title').textContent=p[es]
  $('#base').src=src(a);$('#base').alt=p[es]
@@ -60,6 +61,5 @@ document.onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight']
 let x
 document.ontouchstart=e=>x=e.target.tagName==='INPUT'?null:e.touches[0].clientX
 document.ontouchend=e=>{let delta=x-e.changedTouches[0].clientX;if(x!==null&&Math.abs(delta)>70&&(d.open||scrollY<100))move(Math.sign(delta))}
-render()
-</script></html>
+</script><script src="motion.js"></script></html>
 
