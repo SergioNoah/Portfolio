@@ -114,3 +114,6 @@ dialog .circle[hidden]{display:none}
 #grid.aiOnly:not(.list){grid-template-columns:1fr}
 #grid.aiOnly:not(.list) figure img{aspect-ratio:16/9}
 #filters button:last-child{border:1px solid currentColor}
+
+#grid.aiOnly:not(.list){grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+#grid.aiOnly:not(.list) figure img{aspect-ratio:1.58}

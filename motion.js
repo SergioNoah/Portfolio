@@ -26,7 +26,7 @@ function updateTools(){
  if(!el.dataset.ready){
  el.dataset.ready=1;obs.observe(el)
  const pair=catalog[m][3][0][1]
- if(pair!==undefined){
+ if(pair!=null){
   const overlay=new Image()
   overlay.alt='';overlay.loading='lazy';overlay.src=src(pair);overlay.className='compare'
   el.querySelector('figure').append(overlay)
@@ -167,7 +167,7 @@ function playMotion(node,frames,duration,delay=0){
 }
 function expand(source){
  clearMotion()
- const single=j>=P.length
+ const single=j>=P.length&&catalog.length-P.length===1
  $('#back').hidden=$('#forward').hidden=single
  if(reduce.matches)return
  const box=source.getBoundingClientRect(),to=stage.getBoundingClientRect()
@@ -212,7 +212,12 @@ function travel(dir){
   stage.append(outgoing)
  }
  k+=dir
- if(k<0||k>=P[j][3].length){j=(j+dir+P.length)%P.length;k=dir>0?0:P[j][3].length-1}
+ if(k<0||k>=catalog[j][3].length){
+  const start=j>=P.length?P.length:0
+  const count=start?catalog.length-P.length:P.length
+  j=start+(j-start+dir+count)%count
+  k=dir>0?0:catalog[j][3].length-1
+ }
  view()
  if(reduce.matches)return
  const incoming=$('#base')
@@ -225,3 +230,12 @@ function travel(dir){
   revealSplit(390)
  })
 }
+
+function openAI(){
+ if(location.hash!=='#ai')return
+ $('#projects').click()
+ filter=Array.from(new Set(catalog.map(p=>p[2][es]))).indexOf('AI')+1
+ updateTools()
+}
+window.addEventListener('hashchange',openAI)
+openAI()
