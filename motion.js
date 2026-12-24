@@ -71,10 +71,10 @@ function buildScenes(){
  panels=Array.from(stageList.children)
  $('#strip').innerHTML=P.map((p,m)=>`<button aria-label="${p[es]}"><img alt="" src="${src(p[3][0][0])}"></button>`).join('')
  panels.forEach((el,m)=>{
-  el.querySelector('button').onclick=el.querySelector('.picture').onclick=()=>show(m)
+  el.querySelector('button').onclick=el.querySelector('.picture').onclick=()=>show(m,Number(el.dataset.view||0))
   $('#strip').children[m].onclick=()=>{stopPlay();jump(m)}
  })
- updateTools();syncScene()
+ updateTools();syncScene();setupRotation()
 }
 function jump(m){
  haltGlide()
@@ -116,8 +116,6 @@ for(const selector of ['#profile','.up[href]','.brand']){
 }
 for(const event of ['wheel','touchstart','keydown','visibilitychange'])document.addEventListener(event,()=>{if(timer)stopPlay()},{passive:true})
 for(const event of ['scroll','resize'])window.addEventListener(event,()=>{if(!frame)frame=requestAnimationFrame(syncScene)},{passive:true})
-render()
-
 
 // Smooth wheel travel in CSS pixels. Touch and keyboard keep native scrolling.
 let glideFrame=0, destination=0, position=0, previousTime=0, response=118
@@ -238,4 +236,65 @@ function openAI(){
  updateTools()
 }
 window.addEventListener('hashchange',openAI)
+let idleTimer, pendingFrame=0, paused=reduce.matches, idleVersion=0
+function updateRotation(el,n){
+ const button=el.querySelector('.rotation')
+ if(!button)return
+ const count=P[n][3].length, v=Number(el.dataset.view||0)
+ button.textContent=(paused?'▶ ':'Ⅱ ')+pad(v+1)+' / '+pad(count)
+ button.title=paused?t('Resume images','Reanudar imágenes'):t('Pause images','Pausar imágenes')
+ button.setAttribute('aria-label',button.title)
+}
+function setupRotation(){
+ panels.forEach((el,n)=>{
+  if(P[n][3].length<2)return
+  const button=document.createElement('button')
+  button.className='rotation'
+  button.onclick=()=>{
+   paused=!paused
+   panels.forEach(updateRotation)
+   restartIdle()
+  }
+  el.querySelector('.intro').append(button)
+  updateRotation(el,n)
+ })
+ restartIdle()
+}
+function canRotate(n){
+ if(paused||timer||document.hidden||d.open||!indexPanel.hidden||P[n][3].length<2)return false
+ const box=panels[n].getBoundingClientRect()
+ return Math.min(innerHeight,box.bottom)-Math.max(0,box.top)>=Math.min(innerHeight,box.height)*.5
+}
+function restartIdle(){
+ idleVersion++
+ clearTimeout(idleTimer)
+ if(pendingFrame)return
+ pendingFrame=requestAnimationFrame(()=>{
+  pendingFrame=0
+  const n=Math.max(0,Math.min(P.length-1,Math.round(scrollY/panels[0].getBoundingClientRect().height))), token=idleVersion
+  if(!canRotate(n))return
+  const el=panels[n],next=(Number(el.dataset.view||0)+1)%P[n][3].length
+  const img=new Image()
+  img.src=src(P[n][3][next][0])
+  idleTimer=setTimeout(async()=>{
+   try{await img.decode()}catch{if(token===idleVersion)restartIdle();return}
+   if(token!==idleVersion||i!==n||!canRotate(n))return
+   const prev=el.querySelector('.picture img')
+   img.alt=P[n][es];img.style.objectPosition=n===0&&next===0?'28% center':'center'
+   prev.before(img)
+   prev.alt='';prev.style.pointerEvents='none'
+   if(reduce.matches)prev.remove()
+   else prev.animate([{opacity:1},{opacity:0}],{duration:950,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>prev.remove()
+   el.dataset.view=next
+   updateRotation(el,n)
+   restartIdle()
+  },5000)
+ })
+}
+for(const ev of ['pointermove','pointerdown','wheel','touchstart','keydown','scroll','resize','visibilitychange','pageshow','focus','click']){
+ window.addEventListener(ev,restartIdle,{passive:true,capture:true})
+}
+d.addEventListener('close',restartIdle)
+reduce.addEventListener('change',()=>{paused=reduce.matches;panels.forEach(updateRotation);restartIdle()})
+render()
 openAI()
