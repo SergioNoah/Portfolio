@@ -1,18 +1,5 @@
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),ease='cubic-bezier(.2,.78,.15,1)'
 let timer,filter=0,list=false
-function shutter(n){
- const layer=$('#slices'),old=$('#cover')
- layer.replaceChildren()
- if(reduce.matches)return
- for(let q=0;q<5;q++){
-  const piece=old.cloneNode()
-  piece.removeAttribute('id');piece.alt=''
-  let left=q*20,right=80-left
-  const cut=v=>'inset('+(n>0?v:0)+'% '+right+'% '+(n>0?0:v)+'% '+left+'%)'
-  layer.append(piece)
-  piece.animate([{clipPath:cut(0)},{clipPath:cut(100)}],{duration:590,delay:(n>0?q:4-q)*40,easing:ease,fill:'both'}).onfinish=()=>piece.remove()
- }
-}
 function stopPlay(){
  clearInterval(timer);timer=null
  $('#play').textContent='▶';$('.meter').classList.remove('running')
@@ -21,24 +8,6 @@ $('#play').onclick=()=>{
  if(timer)return stopPlay()
  $('#play').textContent='Ⅱ';$('.meter').classList.add('running')
  timer=setInterval(()=>hero(1),6500)
-}
-function dress(){
- const title=$('h1'),words=title.textContent.split(' '),last=words.pop()
- title.innerHTML=words.join(' ')+' <em>'+last+'</em>'
- title.style.setProperty('--size',Math.min(10.3,103/title.innerText.length)+'vw')
- if(!reduce.matches && title.dataset.shown){
- title.animate([{transform:'translateY(40px)',opacity:0,filter:'blur(8px)'},{transform:'none',opacity:1,filter:'none'}],{duration:620,easing:ease})
- $('#cover').animate([{scale:'1.09'},{scale:'1'}],{duration:1700,easing:ease})
- }
- title.dataset.shown=1
- $('#scroll').textContent='↓   '+(i===P.length-1?t('Profile','Perfil'):t('Scroll','Desliza'))
- $('#cat').textContent=P[i][2][es]+'   /   '+t('Selected works','Obras seleccionadas')
- $('#strip').innerHTML=P.map((p,m)=>'<button aria-label="'+p[es]+'" aria-pressed="'+(m===i)+'"><img alt="" src="'+src(p[3][0][0])+'"></button>').join('')
- $('#strip').querySelectorAll('button').forEach((el,m)=>el.onclick=()=>{stopPlay();hero(m-i);$('#strip').children[m].focus({preventScroll:true})})
- $('.meter div').style.width=(i+1)/P.length*100+'%'
- $('#cover').onclick=()=>show(i)
- const preload=new Image();preload.src=src(P[(i+1)%P.length][3][0][0])
- updateTools()
 }
 const obs=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
  if(!isIntersecting)return
@@ -76,35 +45,6 @@ function layout(){
  else updateTools()
 }
 $('#mode').onclick=()=>{list=!list;layout()}
-$('#hero').onpointermove=e=>{
- if(reduce.matches||e.pointerType!=='mouse')return
- $('#cover').style.translate=(.5-e.clientX/innerWidth)*2+'% '+(.5-e.clientY/innerHeight)*2+'%'
-}
-
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlay()})
-const tour=$('#tour'),screenBox=$('#screen'),indexPanel=$('#work')
-tour.style.setProperty('--count',P.length)
-$('#marks').innerHTML='<div></div>'.repeat(P.length)
-function jump(m){
- window.scrollTo({top:m*screenBox.offsetHeight,behavior:'instant'})
-}
-function syncScene(){
- if(d.open||!indexPanel.hidden)return
- const pos=Math.max(0,scrollY/screenBox.offsetHeight)
- const current=Math.min(P.length-1,Math.round(pos))
- if(current!==i){stopPlay();hero(current-i,true)}
- if(pos>P.length-.75&&timer)stopPlay()
- if(!reduce.matches){
- const delta=Math.min(.5,Math.max(-.5,pos-current))
- $('#hero').style.setProperty('--drift',(-delta*2.6)+'vh')
- $('#cover').style.transform='translateY(var(--drift)) scale('+(1+Math.abs(delta)*.12)+')'
- $('.intro').style.transform='translateY('+(-delta*9)+'vh)'
- }
-}
-$('#scroll').onclick=e=>{
- e.preventDefault();stopPlay()
- window.scrollTo({top:(i+1)*screenBox.offsetHeight,behavior:reduce.matches?'instant':'smooth'})
-}
 function dismiss(){
  indexPanel.hidden=true;tour.inert=false;$('#about').inert=false
  $('#projects').focus({preventScroll:true})
@@ -116,16 +56,55 @@ $('#projects').onclick=e=>{
 }
 $('#exitIndex').onclick=dismiss
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.open&&!indexPanel.hidden)dismiss()})
-for(const selector of ['#profile','.up[href]','.brand']){
- $(selector).onclick=e=>{
- e.preventDefault();stopPlay()
- window.scrollTo({top:selector==='#profile'?tour.offsetHeight:0,behavior:'instant'})
- syncScene()
- }
+const tour=$('#tour'),indexPanel=$('#work'),stageList=$('#scenes')
+let panels=[],frame=0
+function buildScenes(){
+ stageList.innerHTML=P.map((p,m)=>{
+  const parts=p[es].split(' '),last=parts.pop()
+  return `<section class="scene" aria-label="${p[es]}">
+   <div class="picture"><img alt="${p[es]}" src="${src(p[3][0][0])}" style="object-position:${m===0?28:50}% center" fetchpriority="${m?'auto':'high'}"></div>
+   <div class="intro"><span class="tag category">${pad(m+1)} / ${p[2][es]}</span>
+   <h1 style="--size:${Math.min(10.3,103/p[es].length)}vw">${parts.join(' ')} <em>${last}</em></h1>
+   <button class="pill explore">${t('Explore project','Explorar proyecto')} ↗</button></div>
+  </section>`
+ }).join('')
+ panels=Array.from(stageList.children)
+ $('#strip').innerHTML=P.map((p,m)=>`<button aria-label="${p[es]}"><img alt="" src="${src(p[3][0][0])}"></button>`).join('')
+ panels.forEach((el,m)=>{
+  el.querySelector('button').onclick=el.querySelector('.picture').onclick=()=>show(m)
+  $('#strip').children[m].onclick=()=>{stopPlay();jump(m)}
+ })
+ updateTools();syncScene()
 }
-window.addEventListener('scroll',syncScene,{passive:true})
-window.addEventListener('resize',syncScene)
+function jump(m){
+ const target=panels[m]||$('#about')
+ target.scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'})
+}
+function hero(n){jump((i+n+P.length)%P.length)}
+function syncScene(){
+ frame=0
+ if(!panels.length)return
+ const height=panels[0].offsetHeight,pos=scrollY/height
+ i=Math.max(0,Math.min(P.length-1,Math.round(pos)))
+ panels.forEach((el,m)=>{
+  const y=m-pos
+  if(Math.abs(y)>1.15)return
+  el.style.setProperty('--enter',reduce.matches?0:Math.max(0,Math.min(1,y)).toFixed(4))
+  el.style.setProperty('--leave',reduce.matches?0:Math.max(0,Math.min(1,-y)).toFixed(4))
+ })
+ document.querySelector('#strip').classList.toggle('inTransit',Math.abs(pos-i)>.14);const end=pos>P.length-.87
+ $('#controls').hidden=end
+ if(end&&timer)stopPlay()
+ for(const [m,el] of Array.from($('#strip').children).entries())el.setAttribute('aria-pressed',String(m===i))
+ $('#num').textContent=pad(i+1)+' / '+pad(P.length)
+ $('.meter div').style.width=Math.min(100,(pos+1)*100/P.length)+'%'
+ $('#scroll').textContent='↓  '+(i===P.length-1?t('Profile','Perfil'):t('Scroll','Desliza'))
+}
+$('#scroll').onclick=e=>{e.preventDefault();stopPlay();jump(i+1)}
+for(const selector of ['#profile','.up[href]','.brand']){
+ $(selector).onclick=e=>{e.preventDefault();stopPlay();jump(selector==='#profile'?P.length:0)}
+}
+for(const event of ['wheel','touchstart','keydown','visibilitychange'])document.addEventListener(event,()=>{if(timer)stopPlay()},{passive:true})
+for(const event of ['scroll','resize'])window.addEventListener(event,()=>{if(!frame)frame=requestAnimationFrame(syncScene)},{passive:true})
 render()
-syncScene()
 
-document.documentElement.classList.add('ready')
