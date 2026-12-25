@@ -1,5 +1,6 @@
 const ext=['Exterior','Exterior'],int=['Interior','Interior']
 const P=[
+ ['Makai','Makai',['Hotels','Hoteles'],Array.from({length:11},(_,i)=>['makai-'+(i+1)])],
  ['RD_ Luxury Hotel','Hotel de lujo RD',['Hotels','Hoteles'],Array.from({length:15},(_,i)=>['rd-'+(i+1)])],
  ['Hermida','Hermida',int,[['hermida-ext-10'],['hermida-ext-9'],['hermida-ext-29'],['hermida-ext-11'],['hermida-ext-16'],['hermida-ext-22'],['hermida-ext-17'],['hermida-ext-8'],['hermida-ext-40'],[30],[28],[29],['hermida-2'],['hermida-3'],['hermida-4'],['hermida-1']]],
  ['RD_Mall','Centro comercial RD',['Retail','Comercial'],[['rd-mall-1'],['rd-mall-2'],['rd-mall-3']]],
