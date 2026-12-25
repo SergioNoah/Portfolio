@@ -11,6 +11,7 @@ const P=[
  ['Alma del Río','Alma del Río',['Residential','Residencial'],Array.from({length:8},(_,i)=>['alma-'+(i+1)])],
  ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43]]],
  ['Casa Emil','Casa Emil',ext,[['emil-1'],['emil-2'],['emil-3'],['emil-4'],['emil-5'],['emil-6']]],
+ ['Nativo','Nativo',['Residential','Residencial'],Array.from({length:7},(_,i)=>['nativo-'+(i+1)])],
  ['Bold Office','Bold Office',['Workplace','Oficinas'],[[35],[38],[39]]],
  ['Day to Dusk','Luz de tarde',int,[[66,67],[64,65],['day-bath']]],
  ['Forest Cabin','Cabaña en el bosque',ext,[[14,15],['lake','lake-clay']]],
