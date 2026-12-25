@@ -1,14 +1,14 @@
 const ext=['Exterior','Exterior'],int=['Interior','Interior']
 const P=[
  ['RD_ Luxury Hotel','RD_ Luxury Hotel',['Hotels','Hoteles'],Array.from({length:15},(_,i)=>['rd-'+(i+1)])],
- ['Forest Cabin','Cabaña en el bosque',ext,[[14,15],['lake','lake-clay']]],
- ['Casa Emil','Casa Emil',ext,[['emil-1'],['emil-2'],['emil-3'],['emil-4'],['emil-5'],['emil-6']]],
- ['Day to Dusk','Luz de tarde',int,[[66,67],[64,65],['day-bath']]],
- ['Bold Office','Bold Office',['Workplace','Oficinas'],[[35],[38],[39]]],
  ['Hermida','Hermida',int,[[30],[28],[29],['hermida-2'],['hermida-3'],['hermida-4'],['hermida-1']]],
- ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43]]],
  ['Hillside House','Casa en la colina',ext,[[0],["rio-ext-1",null,["Pool terrace","Terraza con piscina"]],["rio-ext-2",null,["Side entrance","Acceso lateral"]],["rio-ext-3",null,["Garden at golden hour","Jardín a la hora dorada"]],["rionegro-1",null,["Living room","Sala"]],["rionegro-2",null,["Dining room","Comedor"]],["rionegro-3",null,["Kitchen","Cocina"]],["rionegro-4",null,["Primary bedroom","Habitación principal"]],["rionegro-5",null,["Walk-in closet","Vestidor"]],["rionegro-6",null,["Primary bathroom","Baño principal"]],["rionegro-7",null,["Home office","Estudio"]],["rionegro-8",null,["TV room","Sala de TV"]]]],
- ['Contex','Contex',ext,[[1],['contex-1'],['contex-2'],['contex-3'],['contex-4']]],
  ['Allegra','Allegra',int,[['allegra-6'],['allegra-4'],['allegra-1'],['allegra-2'],['allegra-3']]],
+ ['Contex','Contex',ext,[[1],['contex-1'],['contex-2'],['contex-3'],['contex-4']]],
  ['PB Apartments','PB Apartments',ext,[['pb-1','pb-2'],['pb-3'],['pb-4'],['pb-5'],['pb-6']]],
+ ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43]]],
+ ['Casa Emil','Casa Emil',ext,[['emil-1'],['emil-2'],['emil-3'],['emil-4'],['emil-5'],['emil-6']]],
+ ['Bold Office','Bold Office',['Workplace','Oficinas'],[[35],[38],[39]]],
+ ['Day to Dusk','Luz de tarde',int,[[66,67],[64,65],['day-bath']]],
+ ['Forest Cabin','Cabaña en el bosque',ext,[[14,15],['lake','lake-clay']]],
 ]
