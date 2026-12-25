@@ -15,7 +15,7 @@ const P=[
  ['Emil House','Casa Emil',ext,[['emil-1'],['emil-2'],['emil-3'],['emil-4'],['emil-5'],['emil-6']]],
  ['Nativo','Nativo',['Residential','Residencial'],[1,2,3,4,5,6,7].map(i=>[(i<3?'nativo-':'nativo-63-')+i])],
  ['Playground','Zona de juegos',int,[['playground-59-3'],['playground-59-1'],['playground-59-2'],['playground-4'],['playground-59-5'],['playground-59-6']]],
- ['Bold Office','Oficina Bold',['Workplace','Oficinas'],[1,2,3,4].map(i=>['office66-'+i])],
+ ['Bold Office','Oficina Bold',['Workplace','Oficinas'],[1,2,3,4].map(i=>['bold67-'+i])],
  ['Day to Dusk','Del día al atardecer',int,[[66,67],[64,65],['day-bath']]],
  ['Forest Cabin','Cabaña en el bosque',ext,[[14,15],['lake','lake-clay']]],
  ['Airport','Aeropuerto',ext,[['aeropuerto-1'],['aeropuerto-2'],['aeropuerto-3']]],
