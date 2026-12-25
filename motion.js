@@ -16,7 +16,7 @@ const obs=new IntersectionObserver(items=>items.forEach(({target,isIntersecting}
 }),{threshold:.08})
 function updateTools(){
  const cats=[t('All','Todo'),...new Set(catalog.map(p=>p[2][es]))]
- $('#filters').innerHTML=cats.map((c,m)=>'<button aria-pressed="'+(filter===m)+'">'+(c==='AI'?'CG / AI':c)+'</button>').join('')
+ $('#filters').innerHTML=cats.map((c,m)=>'<button aria-pressed="'+(filter===m)+'">'+c+'</button>').join('')
  $('#filters').querySelectorAll('button').forEach((el,m)=>el.onclick=()=>{filter=m;layout()})
  $('#mode').textContent=list?t('⊞  Grid','⊞  Galería'):t('☰  List','☰  Lista')
  $('#grid').classList.toggle('list',list);$('#grid').classList.toggle('aiOnly',cats[filter]==='AI')
@@ -63,7 +63,7 @@ function buildScenes(){
   const parts=p[es].split(' '),last=parts.pop()
   return `<section class="scene" aria-label="${p[es]}">
    <div class="picture"><img alt="${p[es]}" src="${src(p[3][0][0])}" style="object-position:${p[3][0][0]===14?28:50}% center" fetchpriority="${m?'auto':'high'}"></div>
-   <div class="intro"><span class="tag category">${pad(m+1)} / ${p[2][es]==='AI'?'CG / AI':p[2][es]}</span>
+   <div class="intro"><span class="tag category">${pad(m+1)} / ${p[2][es]}</span>
    <h1 style="--size:${Math.min(10.3,103/p[es].length)}vw">${parts.join(' ')} <em>${last}</em></h1>
    <button class="pill explore">${t('Explore project','Explorar proyecto')} ↗</button></div>
   </section>`
