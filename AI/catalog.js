@@ -8,6 +8,24 @@ const aiProjects=[
   ],
   [
    [
+    "AI/exploration-1"
+   ],
+   [
+    "AI/exploration-2"
+   ],
+   [
+    "AI/exploration-3"
+   ],
+   [
+    "AI/exploration-4"
+   ],
+   [
+    "AI/exploration-5"
+   ],
+   [
+    "AI/exploration-6"
+   ],
+   [
     "AI/c9c745498b67357a2b6d"
    ],
    [
