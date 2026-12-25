@@ -17,6 +17,6 @@ const P=[
  ['Playground','Zona de juegos',int,[1,3,5,6,2,4].map(i=>['playground69-'+i])],
  ['Bold Office','Oficina Bold',['Workplace','Oficinas'],[1,2,3,4].map(i=>['bold67-'+i])],
  ['Day to Dusk','Del día al atardecer',int,[[66,67],[64,65],['day-bath']]],
- ['Forest Cabin','Cabaña en el bosque',ext,[[14,15],['lake','lake-clay']]],
+ ['Forest Cabin','Cabaña en el bosque',ext,[['cabin71-1',15],['cabin71-2','lake-clay']]],
  ['Airport','Aeropuerto',ext,[['aeropuerto-1'],['aeropuerto-2'],['aeropuerto-3']]],
 ]
