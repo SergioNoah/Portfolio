@@ -59,17 +59,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.open&&!indexPane
 const tour=$('#tour'),indexPanel=$('#work'),stageList=$('#scenes')
 let panels=[],frame=0
 function buildScenes(){
- syncScene.last=-1;stageList.innerHTML=P.map((p,m)=>{
+ syncScene.last=-1;stageList.innerHTML=catalog.map((p,m)=>{
   const parts=p[es].split(' '),last=parts.pop()
   return `<section class="scene" aria-label="${p[es]}">
    <div class="picture"><img alt="${p[es]}" src="${src(p[3][0][0])}" style="object-position:${p[3][0][0]===14?28:50}% center" fetchpriority="${m?'auto':'high'}"></div>
-   <div class="intro"><span class="tag category">${pad(m+1)} / ${p[2][es]}</span>
+   <div class="intro"><span class="tag category">${pad(m+1)} / ${p[2][es]==='AI'?'CG / AI':p[2][es]}</span>
    <h1 style="--size:${Math.min(10.3,103/p[es].length)}vw">${parts.join(' ')} <em>${last}</em></h1>
    <button class="pill explore">${t('Explore project','Explorar proyecto')} ↗</button></div>
   </section>`
  }).join('')
  panels=Array.from(stageList.children)
- $('#strip').innerHTML=P.map((p,m)=>`<button aria-label="${p[es]}"><img alt="" src="${src(p[3][0][0])}"></button>`).join('')
+ $('#strip').innerHTML=catalog.map((p,m)=>`<button aria-label="${p[es]}"><img alt="" src="${src(p[3][0][0])}"></button>`).join('')
  panels.forEach((el,m)=>{
   el.querySelector('button').onclick=el.querySelector('.picture').onclick=()=>show(m,Number(el.dataset.view||0))
   $('#strip').children[m].onclick=()=>{stopPlay();jump(m)}
@@ -81,12 +81,12 @@ function jump(m){
  const target=panels[m]||$('#about')
  target.scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'})
 }
-function hero(n){jump((i+n+P.length)%P.length)}
+function hero(n){jump((i+n+catalog.length)%catalog.length)}
 function syncScene(){
  frame=0
  if(!panels.length)return
  const height=panels[0].getBoundingClientRect().height,pos=scrollY/height
- i=Math.max(0,Math.min(P.length-1,Math.round(pos)))
+ i=Math.max(0,Math.min(catalog.length-1,Math.round(pos)))
  panels.forEach((el,m)=>{
   const y=m-pos
   if(Math.abs(y)>1.15)return
@@ -99,20 +99,20 @@ function syncScene(){
   el.style.setProperty('--enter',reduce.matches?0:Math.max(0,Math.min(1,y)).toFixed(4))
   el.style.setProperty('--leave',reduce.matches?0:Math.max(0,Math.min(1,-y)).toFixed(4))
  })
- document.querySelector('#strip').classList.toggle('inTransit',Math.abs(pos-i)>.14);const end=pos>P.length-.87
+ document.querySelector('#strip').classList.toggle('inTransit',Math.abs(pos-i)>.14);const end=pos>catalog.length-.87
  $('#controls').hidden=end
- $('.meter div').style.width=Math.min(100,(pos+1)*100/P.length)+'%'
+ $('.meter div').style.width=Math.min(100,(pos+1)*100/catalog.length)+'%'
  if(syncScene.last===i && syncScene.lang===es)return
  syncScene.last=i;syncScene.lang=es
  if(end&&timer)stopPlay()
  for(const [m,el] of Array.from($('#strip').children).entries())el.setAttribute('aria-pressed',String(m===i))
- $('#num').textContent=pad(i+1)+' / '+pad(P.length)
- $('.meter div').style.width=Math.min(100,(pos+1)*100/P.length)+'%'
- $('#scroll').textContent='↓  '+(i===P.length-1?t('Profile','Perfil'):t('Scroll','Desliza'))
+ $('#num').textContent=pad(i+1)+' / '+pad(catalog.length)
+ $('.meter div').style.width=Math.min(100,(pos+1)*100/catalog.length)+'%'
+ $('#scroll').textContent='↓  '+(i===catalog.length-1?t('Profile','Perfil'):t('Scroll','Desliza'))
 }
 $('#scroll').onclick=e=>{e.preventDefault();stopPlay();jump(i+1)}
 for(const selector of ['#profile','.up[href]','.brand']){
- $(selector).onclick=e=>{e.preventDefault();stopPlay();jump(selector==='#profile'?P.length:0)}
+ $(selector).onclick=e=>{e.preventDefault();stopPlay();jump(selector==='#profile'?catalog.length:0)}
 }
 for(const event of ['wheel','touchstart','keydown','visibilitychange'])document.addEventListener(event,()=>{if(timer)stopPlay()},{passive:true})
 for(const event of ['scroll','resize'])window.addEventListener(event,()=>{if(!frame)frame=requestAnimationFrame(syncScene)},{passive:true})
@@ -240,14 +240,14 @@ let idleTimer, pendingFrame=0, paused=reduce.matches, idleVersion=0
 function updateRotation(el,n){
  const button=el.querySelector('.rotation')
  if(!button)return
- const count=P[n][3].length, v=Number(el.dataset.view||0)
+ const count=catalog[n][3].length, v=Number(el.dataset.view||0)
  button.textContent=(paused?'▶ ':'Ⅱ ')+pad(v+1)+' / '+pad(count)
  button.title=paused?t('Resume images','Reanudar imágenes'):t('Pause images','Pausar imágenes')
  button.setAttribute('aria-label',button.title)
 }
 function setupRotation(){
  panels.forEach((el,n)=>{
-  if(P[n][3].length<2)return
+  if(catalog[n][3].length<2)return
   const button=document.createElement('button')
   button.className='rotation'
   button.onclick=()=>{
@@ -261,7 +261,7 @@ function setupRotation(){
  restartIdle()
 }
 function canRotate(n){
- if(paused||timer||document.hidden||d.open||!indexPanel.hidden||P[n][3].length<2)return false
+ if(paused||timer||document.hidden||d.open||!indexPanel.hidden||catalog[n][3].length<2)return false
  const box=panels[n].getBoundingClientRect()
  return Math.min(innerHeight,box.bottom)-Math.max(0,box.top)>=Math.min(innerHeight,box.height)*.5
 }
@@ -271,16 +271,16 @@ function restartIdle(){
  if(pendingFrame)return
  pendingFrame=requestAnimationFrame(()=>{
   pendingFrame=0
-  const n=Math.max(0,Math.min(P.length-1,Math.round(scrollY/panels[0].getBoundingClientRect().height))), token=idleVersion
+  const n=Math.max(0,Math.min(catalog.length-1,Math.round(scrollY/panels[0].getBoundingClientRect().height))), token=idleVersion
   if(!canRotate(n))return
-  const el=panels[n],next=(Number(el.dataset.view||0)+1)%P[n][3].length
+  const el=panels[n],next=(Number(el.dataset.view||0)+1)%catalog[n][3].length
   const img=new Image()
-  img.src=src(P[n][3][next][0])
+  img.src=src(catalog[n][3][next][0])
   idleTimer=setTimeout(async()=>{
    try{await img.decode()}catch{if(token===idleVersion)restartIdle();return}
    if(token!==idleVersion||i!==n||!canRotate(n))return
    const prev=el.querySelector('.picture img')
-   img.alt=P[n][es];img.style.objectPosition=P[n][3][0][0]===14&&next===0?'28% center':'center'
+   img.alt=catalog[n][es];img.style.objectPosition=catalog[n][3][0][0]===14&&next===0?'28% center':'center'
    prev.before(img)
    prev.alt='';prev.style.pointerEvents='none'
    if(reduce.matches)prev.remove()

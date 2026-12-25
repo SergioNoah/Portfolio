@@ -85,7 +85,7 @@ function render(){
  }
  $('#projects').textContent=t('Index','Índice')
  $('#profile').textContent=t('Profile','Perfil')
- $('#scroll').textContent='↓   '+(i===P.length-1?t('Profile','Perfil'):t('Scroll','Desliza'))
+ $('#scroll').textContent='↓   '+(i===catalog.length-1?t('Profile','Perfil'):t('Scroll','Desliza'))
  $('#role').textContent=t('Sergio Villegas / Senior 3D Artist','Sergio Villegas / Artista 3D sénior')
  $('#selected').textContent=t('Selected work','Selección de obras')
  $('#profession').textContent=t('Archviz Artist / 3D Generalist','Artista Archviz / Generalista 3D')
@@ -124,7 +124,7 @@ document.onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight']
 let x
 let touchY;document.ontouchstart=e=>{touchY=e.touches[0].clientY;x=e.target.tagName==='INPUT'?null:e.touches[0].clientX}
 document.ontouchend=e=>{let delta=x-e.changedTouches[0].clientX;if(x!==null&&Math.abs(delta)>Math.max(70,Math.abs(touchY-e.changedTouches[0].clientY)*1.4)&&(d.open||scrollY<$('#tour').offsetHeight-innerHeight/2))move(Math.sign(delta))}
-</script><script src="motion.js?v=21"></script><script>
+</script><script src="motion.js?v=24"></script><script>
 function openLinkedProject(){
  const hash=location.hash
  if(hash==='#ai-exploration'){
