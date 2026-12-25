@@ -12,7 +12,7 @@ const P=[
  ['River Soul','Alma del Río',['Residential','Residencial'],[5,6,0,1,2,3,4].map(i=>['alma-41-'+i])],
  ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43]]],
  ['Emil House','Casa Emil',ext,[['emil-1'],['emil-2'],['emil-3'],['emil-4'],['emil-5'],['emil-6']]],
- ['Nativo','Nativo',['Residential','Residencial'],Array.from({length:7},(_,i)=>['nativo-'+(i+1)])],
+ ['Nativo','Nativo',['Residential','Residencial'],[1,2,3,4,5,6,7].map(i=>[(i<3?'nativo-':'nativo-63-')+i])],
  ['Playground','Zona de juegos',int,[['playground-59-3'],['playground-59-1'],['playground-59-2'],['playground-4'],['playground-59-5'],['playground-59-6']]],
  ['Bold Office','Oficina Bold',['Workplace','Oficinas'],[[35],[38],[39]]],
  ['Day to Dusk','Del día al atardecer',int,[[66,67],[64,65],['day-bath']]],
