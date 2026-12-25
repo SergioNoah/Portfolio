@@ -11,4 +11,5 @@ const P=[
  ['Bold Office','Bold Office',['Workplace','Oficinas'],[[35],[38],[39]]],
  ['Day to Dusk','Luz de tarde',int,[[66,67],[64,65],['day-bath']]],
  ['Forest Cabin','Cabaña en el bosque',ext,[[14,15],['lake','lake-clay']]],
+ ['Aeropuerto','Aeropuerto',ext,[['aeropuerto-1'],['aeropuerto-2'],['aeropuerto-3']]],
 ]
