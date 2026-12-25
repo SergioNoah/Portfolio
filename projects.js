@@ -8,7 +8,7 @@ const P=[
  ['Allegra','Allegra',int,[['allegra-6'],['allegra-4'],['allegra-2'],['allegra-3']]],
  ['Contex','Contex',ext,[[1],['contex-1'],['contex-2'],['contex-3'],['contex-4']]],
  ['PB Apartments','Apartamentos PB',ext,[['pb-1','pb-2'],['pb-3'],['pb-4'],['pb-5'],['pb-6']]],
- ['Alma del Río','Alma del Río',['Residential','Residencial'],Array.from({length:8},(_,i)=>['alma-'+(i+1)])],
+ ['Alma del Río','Alma del Río',['Residential','Residencial'],Array.from({length:7},(_,i)=>['alma-41-'+i])],
  ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43]]],
  ['Emil House','Casa Emil',ext,[['emil-1'],['emil-2'],['emil-3'],['emil-4'],['emil-5'],['emil-6']]],
  ['Nativo','Nativo',['Residential','Residencial'],Array.from({length:7},(_,i)=>['nativo-'+(i+1)])],
