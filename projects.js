@@ -9,5 +9,5 @@ const P=[
  ['Hillside House','Casa en la colina',ext,[[0],["rio-ext-1",null,["Pool terrace","Terraza con piscina"]],["rio-ext-2",null,["Side entrance","Acceso lateral"]],["rio-ext-3",null,["Garden at golden hour","Jardín a la hora dorada"]],["rionegro-1",null,["Living room","Sala"]],["rionegro-2",null,["Dining room","Comedor"]],["rionegro-3",null,["Kitchen","Cocina"]],["rionegro-4",null,["Primary bedroom","Habitación principal"]],["rionegro-5",null,["Walk-in closet","Vestidor"]],["rionegro-6",null,["Primary bathroom","Baño principal"]],["rionegro-7",null,["Home office","Estudio"]],["rionegro-8",null,["TV room","Sala de TV"]]]],
  ['Contex','Contex',ext,[[1],['contex-1'],['contex-2'],['contex-3'],['contex-4']]],
  ['Allegra','Allegra',int,[['allegra-6'],['allegra-4'],['allegra-1'],['allegra-2'],['allegra-3']]],
- ['PB Apartments','PB Apartments',ext,[['pb-1'],['pb-2'],['pb-3'],['pb-4'],['pb-5'],['pb-6']]],
+ ['PB Apartments','PB Apartments',ext,[['pb-1','pb-2'],['pb-3'],['pb-4'],['pb-5'],['pb-6']]],
 ]
