@@ -62,7 +62,7 @@ function buildScenes(){
  syncScene.last=-1;stageList.innerHTML=P.map((p,m)=>{
   const parts=p[es].split(' '),last=parts.pop()
   return `<section class="scene" aria-label="${p[es]}">
-   <div class="picture"><img alt="${p[es]}" src="${src(p[3][0][0])}" style="object-position:${m===0?28:50}% center" fetchpriority="${m?'auto':'high'}"></div>
+   <div class="picture"><img alt="${p[es]}" src="${src(p[3][0][0])}" style="object-position:${p[3][0][0]===14?28:50}% center" fetchpriority="${m?'auto':'high'}"></div>
    <div class="intro"><span class="tag category">${pad(m+1)} / ${p[2][es]}</span>
    <h1 style="--size:${Math.min(10.3,103/p[es].length)}vw">${parts.join(' ')} <em>${last}</em></h1>
    <button class="pill explore">${t('Explore project','Explorar proyecto')} ↗</button></div>
@@ -280,7 +280,7 @@ function restartIdle(){
    try{await img.decode()}catch{if(token===idleVersion)restartIdle();return}
    if(token!==idleVersion||i!==n||!canRotate(n))return
    const prev=el.querySelector('.picture img')
-   img.alt=P[n][es];img.style.objectPosition=n===0&&next===0?'28% center':'center'
+   img.alt=P[n][es];img.style.objectPosition=P[n][3][0][0]===14&&next===0?'28% center':'center'
    prev.before(img)
    prev.alt='';prev.style.pointerEvents='none'
    if(reduce.matches)prev.remove()
