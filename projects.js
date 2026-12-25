@@ -1,6 +1,6 @@
 const ext=['Exterior','Exterior'],int=['Interior','Interior']
 const P=[
- ['Hermida','Hermida',int,[['hermida-aerial-45'],['hermida-46-5'],['hermida-46-1'],['hermida-ext-10'],['hermida-ext-11'],['hermida-ext-16'],['hermida-pool-47'],['hermida-46-2'],['hermida-46-3'],['hermida-48-11'],['hermida-48-10'],['hermida-46-4'],['hermida-ext-8'],['hermida-ext-40'],['hermida-51-16'],['hermida-48-12'],['hermida-52-17'],[28],['hermida-51-14'],['hermida-48-7'],['hermida-51-15'],['hermida-48-9'],['hermida-48-8'],['hermida-51-13'],['hermida-48-6'],['hermida-52-18'],['hermida-52-19']]],
+ ['Tropical Apartments','Apartamentos en el trópico',int,[['tropical-aerial-45'],['tropical-46-5'],['tropical-46-1'],['tropical-ext-10'],['tropical-ext-11'],['tropical-ext-16'],['tropical-pool-47'],['tropical-46-2'],['tropical-46-3'],['tropical-48-11'],['tropical-48-10'],['tropical-46-4'],['tropical-ext-8'],['tropical-ext-40'],['tropical-51-16'],['tropical-48-12'],['tropical-52-17'],[28],['tropical-51-14'],['tropical-48-7'],['tropical-51-15'],['tropical-48-9'],['tropical-48-8'],['tropical-51-13'],['tropical-48-6'],['tropical-52-18'],['tropical-52-19']]],
  ['Makai','Makai',['Hotels','Hoteles'],Array.from({length:11},(_,i)=>['makai-'+(i+1)])],
  ['RD_ Luxury Hotel','Hotel de lujo RD',['Hotels','Hoteles'],Array.from({length:15},(_,i)=>['rd-'+(i+1)])],
  ['RD_Mall','Centro comercial RD',['Retail','Comercial'],[['rd-mall-1'],['rd-mall-2'],['rd-mall-3']]],
