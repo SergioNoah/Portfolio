@@ -60,7 +60,12 @@ body,#work,#about,dialog,.outgoing{background:var(--surface);color:var(--ink)}
 #infoButton{margin-left:auto;margin-right:10px;font:italic bold 22px Georgia;flex-shrink:0}
 #infoButton[aria-expanded=true]{background:var(--accent);color:var(--surface)}
 @media(prefers-reduced-motion:no-preference){#projectInfo:not([hidden]){animation:openInfo .32s ease-out}@keyframes openInfo{from{transform:translateX(100%);opacity:0}}}
-</style><main id="tour"><header><a class="brand" aria-label="Sergio Villegas" href="#tour"><svg width="49" height="36" viewBox="0 0 49 36" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 32L17 4H29L14 32H26L41 4H47"/></svg><strong>Sergio Villegas<span>Architectural Visualization</span></strong></a><nav><a href="#work" id="projects"></a><a href="#about" id="profile"></a><button type="button" class="theme-switch" aria-label="Modo claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="lang">ES</button></nav></header>
+
+#tour .brand{width:clamp(190px,18vw,284px);min-width:0;flex-shrink:1}
+#tour .brand img{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 4px #0008)}
+#tour header nav{flex-shrink:0}
+@media(max-width:600px){#tour .brand{width:42vw}}
+</style><main id="tour"><header><a class="brand" aria-label="Sergio Villegas" href="#tour"><img src="images/sergio-logo.webp" width="1028" height="162" alt="Sergio Villegas Architectural Visualization"></a><nav><a href="#work" id="projects"></a><a href="#about" id="profile"></a><button type="button" class="theme-switch" aria-label="Modo claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="lang">ES</button></nav></header>
 <div id="scenes"></div><div id="controls"><aside id="strip"></aside><footer><a href="#about" id="scroll"></a><div class="rail"><button id="play" class="circle" aria-label="Slideshow">▶</button><div class="meter"><div></div></div><span id="num"></span>　<button class="circle" aria-label="Previous" id="prev">←</button><button class="circle" aria-label="Next" id="next">→</button></div></footer></div></main>
 <section id="work" hidden><button class="circle up" id="exitIndex" aria-label="Close">×</button><button type="button" class="theme-switch" aria-label="Modo claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="indexLang" style="margin-right:16px;border:1px solid;padding:9px;border-radius:50%">EN</button><small id="role"></small><h2 id="selected"></h2><div id="tools"><div id="filters"></div><button id="mode"></button></div><div id="grid"></div></div></section>
 <section id="about"><button type="button" class="theme-switch" aria-label="Modo claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><a class="circle up" href="#tour">↑</a><small>Colombia · Remote</small><h2>Sergio Villegas</h2><div id="profession"></div><div class="profile"><p id="bio"></p><div><div class="tools">3ds Max · Corona · V-Ray · Blender · Unreal Engine · D5 Render · Photoshop</div><a class="pill" href="mailto:sergionoahvillegas@gmail.com">sergionoahvillegas@gmail.com ↗</a></div></div></section>
@@ -88,9 +93,10 @@ function render(){
  document.documentElement.lang=t('en','es')
  syncTheme()
  $('#lang').textContent=$('#indexLang').textContent=t('ES','EN')
- $('.brand span').textContent=t('Architectural Visualization','Visualización arquitectónica')
+ const discipline=t('Architectural Visualization','Visualización arquitectónica')
  $('#about small').textContent=t('Colombia · Remote','Colombia · Remoto')
- document.title='Sergio Villegas — '+$('.brand span').textContent
+ document.title='Sergio Villegas — '+discipline
+ $('.brand').setAttribute('aria-label',document.title)
  for(const [selector,en,sp] of [['#close,#exitIndex','Close','Cerrar'],['#back,#prev','Previous','Anterior'],['#forward,#next','Next','Siguiente'],['#play','Slideshow','Presentación'],['#stage input','Compare','Comparar']]){
  document.querySelectorAll(selector).forEach(el=>el.setAttribute('aria-label',t(en,sp)))
  }
