@@ -8,6 +8,7 @@ const P=[
  ['Hillside House','Casa en la colina',ext,[[0],["rio-ext-1",null,["Pool terrace","Terraza con piscina"]],["rio-ext-2",null,["Side entrance","Acceso lateral"]],["rio-ext-3",null,["Garden at golden hour","Jardín a la hora dorada"]],["rionegro-1",null,["Living room","Sala"]],["rionegro-2",null,["Dining room","Comedor"]],["rionegro-3",null,["Kitchen","Cocina"]],["rionegro-4",null,["Primary bedroom","Habitación principal"]],["rionegro-5",null,["Walk-in closet","Vestidor"]],["rionegro-6",null,["Primary bathroom","Baño principal"]],["rionegro-7",null,["Home office","Estudio"]],["rionegro-8",null,["TV room","Sala de TV"]]]],
  ['Allegra','Allegra',int,[['allegra-6'],['allegra-4'],['allegra-2'],['allegra-3']]],
  ['Contex','Contex',ext,[[1],['contex-1'],['contex-2'],['contex-3'],['contex-4']]],
+ ['Be Bio Steel','Be Bio Steel',['Healthcare','Salud'],[4,5,1,2,3].map(i=>['be-bio-steel-'+i])],
  ['Terra Nativa','Terra Nativa',ext,[['pb-1','pb-2'],['pb-62-3'],['pb-62-4'],['pb-62-5'],['pb-62-6']]],
  ['River Soul','Alma del Río',['Residential','Residencial'],[5,6,0,1,2,3,4].map(i=>['alma-41-'+i])],
  ['Tatte Café','Tatte Café',['Hospitality','Cafetería'],[[43]]],
