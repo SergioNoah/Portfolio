@@ -8,7 +8,7 @@ try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElemen
 .intro .rotation{pointer-events:auto;margin-left:10px;font:12px Arial;background:#111b;color:white;border:1px solid #fff7;border-radius:25px;padding:12px 14px;vertical-align:middle;font-variant-numeric:tabular-nums}
 .intro .rotation:hover{color:var(--lime)}
 @media(max-width:480px){.intro .rotation{font-size:10px;padding:10px;margin-left:5px}}
-</style><link rel="stylesheet" href="motion.css?v=7">
+</style><link rel="stylesheet" href="motion.css?v=8">
 <style>
 :root{color-scheme:dark;--surface:#141512;--ink:#faf8ef;--line:#ffffff40;--accent:var(--lime)}
 :root[data-theme=light]{color-scheme:light;--surface:#f5f4ed;--ink:#191b15;--line:#191b1540;--accent:#455920}
@@ -175,7 +175,7 @@ document.onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight']
 let x
 let touchY;document.ontouchstart=e=>{touchY=e.touches[0].clientY;x=e.target.tagName==='INPUT'||infoPanel.contains(e.target)?null:e.touches[0].clientX}
 document.ontouchend=e=>{let delta=x-e.changedTouches[0].clientX;if(x!==null&&Math.abs(delta)>Math.max(70,Math.abs(touchY-e.changedTouches[0].clientY)*1.4)&&(d.open||scrollY<$('#tour').offsetHeight-innerHeight/2))move(Math.sign(delta))}
-</script><script src="motion.js?v=24"></script><script>
+</script><script src="motion.js?v=25"></script><script>
 function openLinkedProject(){
  const hash=location.hash
  if(hash==='#ai-exploration'){

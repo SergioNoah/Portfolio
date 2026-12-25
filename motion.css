@@ -117,3 +117,19 @@ dialog .circle[hidden]{display:none}
 
 #grid.aiOnly:not(.list){grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 #grid.aiOnly:not(.list) figure img{aspect-ratio:1.58}
+
+/* Keep the entrance visible even after a quick touchscreen flick. */
+@media (max-width: 950px) and (prefers-reduced-motion: no-preference),
+       (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+ .scene.is-current .picture { animation: mobileFrame 950ms cubic-bezier(.2,.75,.25,1) backwards }
+ .scene.is-current .intro { animation: mobileIntro 700ms 80ms cubic-bezier(.2,.75,.25,1) backwards }
+ .scene .category, .scene h1, .scene .explore { transition: opacity .24s, transform .32s, clip-path .32s }
+ @keyframes mobileFrame {
+  from { scale: 1.1; opacity: .6 }
+  to { scale: 1; opacity: 1 }
+ }
+ @keyframes mobileIntro {
+  from { translate: 0 32px; opacity: 0 }
+  to { translate: 0 0; opacity: 1 }
+ }
+}

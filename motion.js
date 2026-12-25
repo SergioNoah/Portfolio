@@ -103,6 +103,8 @@ function syncScene(){
  $('#controls').hidden=end
  $('.meter div').style.width=Math.min(100,(pos+1)*100/catalog.length)+'%'
  if(syncScene.last===i && syncScene.lang===es)return
+ panels[syncScene.last]?.classList.remove('is-current')
+ panels[i].classList.add('is-current')
  syncScene.last=i;syncScene.lang=es
  if(end&&timer)stopPlay()
  for(const [m,el] of Array.from($('#strip').children).entries())el.setAttribute('aria-pressed',String(m===i))
