@@ -1,7 +1,7 @@
 const aiProjects=[
  [
   "AI exploration",
-  "AI exploration",
+  "Exploración con IA",
   [
    "AI",
    "AI"
@@ -96,7 +96,7 @@ const aiProjects=[
  ],
  [
   "Moods · Seven lights",
-  "Moods · Siete luces",
+  "Atmósferas · Siete luces",
   [
    "AI",
    "AI"
