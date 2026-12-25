@@ -49,11 +49,20 @@ body,#work,#about,dialog,.outgoing{background:var(--surface);color:var(--ink)}
 #about .tools{font:14px/1.85 Arial,sans-serif;max-width:39ch;text-wrap:balance}
 #about .pill{margin-top:25px;font:clamp(12px,1vw,16px) Arial,sans-serif;border-color:color-mix(in srgb,currentColor 50%,transparent);padding:14px 18px}
 @media(max-width:850px){#about .profile{grid-template-columns:1fr;gap:28px}#about h2{margin:22px 0 0;font-size:10vw}#about #profession{margin-bottom:30px}#about .tools{font-size:13px}}
+#projectInfo{position:absolute;inset:0 0 0 auto;z-index:20;width:min(100%,440px);overflow:auto;overscroll-behavior:contain;background:rgba(13,15,13,.8);backdrop-filter:blur(16px);color:white;padding:clamp(24px,3vw,48px);text-align:left;white-space:normal}
+#projectInfo h3{font:italic 400 clamp(32px,3vw,48px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:16px 0 30px}
+#projectInfo small,#projectInfo dt{font:600 11px/1.5 Arial;letter-spacing:.15em;text-transform:uppercase;color:#fffc}
+#projectInfo dl{margin:0}
+#projectInfo dt{padding-top:20px;border-top:1px solid #fff4}
+#projectInfo dd{margin:8px 0 24px;font:16px/1.6 Arial;white-space:pre-line;overflow-wrap:anywhere}
+#infoButton{margin-left:auto;margin-right:10px;font:italic bold 22px Georgia;flex-shrink:0}
+#infoButton[aria-expanded=true]{background:var(--accent);color:var(--surface)}
+@media(prefers-reduced-motion:no-preference){#projectInfo:not([hidden]){animation:openInfo .32s ease-out}@keyframes openInfo{from{transform:translateX(100%);opacity:0}}}
 </style><main id="tour"><header><a class="brand" aria-label="Sergio Villegas" href="#tour"><svg width="49" height="36" viewBox="0 0 49 36" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 32L17 4H29L14 32H26L41 4H47"/></svg><strong>Sergio Villegas<span>Architectural Visualization</span></strong></a><nav><a href="#work" id="projects"></a><a href="#about" id="profile"></a><button type="button" class="theme-switch" aria-label="Modo claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="lang">ES</button></nav></header>
 <div id="scenes"></div><div id="controls"><aside id="strip"></aside><footer><a href="#about" id="scroll"></a><div class="rail"><button id="play" class="circle" aria-label="Slideshow">▶</button><div class="meter"><div></div></div><span id="num"></span>　<button class="circle" aria-label="Previous" id="prev">←</button><button class="circle" aria-label="Next" id="next">→</button></div></footer></div></main>
 <section id="work" hidden><button class="circle up" id="exitIndex" aria-label="Close">×</button><button type="button" class="theme-switch" aria-label="Modo claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><button id="indexLang" style="margin-right:16px;border:1px solid;padding:9px;border-radius:50%">EN</button><small id="role"></small><h2 id="selected"></h2><div id="tools"><div id="filters"></div><button id="mode"></button></div><div id="grid"></div></div></section>
 <section id="about"><button type="button" class="theme-switch" aria-label="Modo claro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg></button><a class="circle up" href="#tour">↑</a><small>Colombia · Remote</small><h2>Sergio Villegas</h2><div id="profession"></div><div class="profile"><p id="bio"></p><div><div class="tools">3ds Max · Corona · V-Ray · Blender · Unreal Engine · D5 Render · Photoshop</div><a class="pill" href="mailto:sergionoahvillegas@gmail.com">sergionoahvillegas@gmail.com ↗</a></div></div></section>
-<dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button id="close" class="circle" aria-label="Close">×</button></div><div id="stage"><img id="base"><img id="top"><div id="split"></div><input type="range" aria-label="Compare" value="50"></div><div id="credit"></div><div class="row"><button class="circle" id="back" aria-label="Previous">←</button><span id="caption"></span><button class="circle" id="forward" aria-label="Next">→</button></div></dialog>
+<dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button id="infoButton" class="circle" aria-controls="projectInfo" aria-expanded="false">i</button><button id="close" class="circle" aria-label="Close">×</button></div><div id="stage"><img id="base"><img id="top"><div id="split"></div><input type="range" aria-label="Compare" value="50"><aside id="projectInfo" tabindex="0" aria-labelledby="infoName" hidden><small></small><h3 id="infoName"></h3><dl></dl></aside></div><div id="credit"></div><div class="row"><button class="circle" id="back" aria-label="Previous">←</button><span id="caption"></span><button class="circle" id="forward" aria-label="Next">→</button></div></dialog>
 <script src="AI/catalog.js?v=26"></script><script src="projects.js?v=22"></script><script>
 const $=s=>document.querySelector(s),d=$('dialog'),src=id=>(String(id).startsWith('AI/')?'':'images/')+id+'.webp',pad=n=>String(n).padStart(2,'0')
 let es=1,i=0,j=0,k=0
@@ -94,6 +103,37 @@ function render(){
  $('#grid').querySelectorAll('button').forEach((b,n)=>b.onclick=()=>show(n))
  buildScenes()
 }
+const projectDetails = {} // English project name -> {description:[en,es], client, software:[]}
+const infoButton=$('#infoButton'), infoPanel=$('#projectInfo')
+function toggleInfo(open){
+ infoPanel.hidden=!open
+ infoButton.setAttribute('aria-expanded',String(open))
+ if(!open && infoPanel.contains(document.activeElement))infoButton.focus()
+}
+infoButton.onclick=()=>toggleInfo(infoPanel.hidden)
+d.addEventListener('cancel',e=>{if(!infoPanel.hidden){e.preventDefault();toggleInfo(false)}})
+d.addEventListener('close',()=>toggleInfo(false))
+$('#stage').addEventListener('click',e=>{if(!infoPanel.contains(e.target))toggleInfo(false)})
+function renderInfo(p){
+ const data=projectDetails[p[0]]||{}
+ infoButton.setAttribute('aria-label',t('Project information','Información del proyecto'))
+ if(infoPanel.dataset.project!==p[0])infoPanel.scrollTop=0
+ infoPanel.dataset.project=p[0]
+ $('#projectInfo small').textContent=p[2][0]==='AI'?'CG / AI':p[2][es]
+ $('#projectInfo h3').textContent=p[es]
+ const list=$('#projectInfo dl')
+ list.replaceChildren()
+ for(const [label,value] of [
+  [t('Overview','Información'),data.description?.[es]],
+  [t('Client','Cliente'),data.client],
+  ['Software',data.software?.join(' · ')],
+  [t('Images','Imágenes'),p[3].length]
+ ]){
+  if(!value)continue
+  const dt=document.createElement('dt'),dd=document.createElement('dd')
+  dt.textContent=label;dd.textContent=value;list.append(dt,dd)
+ }
+}
 function show(n,initial=0){
  haltGlide();stopPlay()
  const source=indexPanel.hidden?panels[n].querySelector('.picture img'):$('#grid').children[n].querySelector('img')
@@ -101,6 +141,7 @@ function show(n,initial=0){
 }
 function view(){
  let p=catalog[j],[a,b,label]=p[3][k];b=b??undefined
+ renderInfo(p)
  $('#title').textContent=p[es]
  $('#base').src=src(a);$('#base').alt=p[es]
  $('#top').hidden=$('#split').hidden=$('input').hidden=b===undefined
@@ -122,7 +163,7 @@ $('#indexLang').onclick=$('#lang').onclick=()=>{
 }
 document.onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)}
 let x
-let touchY;document.ontouchstart=e=>{touchY=e.touches[0].clientY;x=e.target.tagName==='INPUT'?null:e.touches[0].clientX}
+let touchY;document.ontouchstart=e=>{touchY=e.touches[0].clientY;x=e.target.tagName==='INPUT'||infoPanel.contains(e.target)?null:e.touches[0].clientX}
 document.ontouchend=e=>{let delta=x-e.changedTouches[0].clientX;if(x!==null&&Math.abs(delta)>Math.max(70,Math.abs(touchY-e.changedTouches[0].clientY)*1.4)&&(d.open||scrollY<$('#tour').offsetHeight-innerHeight/2))move(Math.sign(delta))}
 </script><script src="motion.js?v=24"></script><script>
 function openLinkedProject(){
