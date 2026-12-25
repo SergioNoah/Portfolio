@@ -2,7 +2,7 @@ const ext=['Exterior','Exterior'],int=['Interior','Interior']
 const P=[
  ['Hermida','Hermida',int,[['tropical-aerial-45'],['tropical-46-5'],['tropical-46-1'],['tropical-ext-10'],['tropical-ext-11'],['tropical-ext-16'],['tropical-pool-47'],['tropical-46-2'],['tropical-46-3'],['tropical-48-11'],['tropical-48-10'],['tropical-46-4'],['tropical-ext-8'],['tropical-ext-40'],['tropical-51-16'],['tropical-48-12'],['tropical-52-17'],[28],['tropical-51-14'],['tropical-48-7'],['tropical-51-15'],['tropical-48-9'],['tropical-48-8'],['tropical-51-13'],['tropical-48-6'],['tropical-52-18'],['tropical-52-19']]],
  ['Makai','Makai',['Hotels','Hoteles'],Array.from({length:11},(_,i)=>['makai-'+(i+1)])],
- ['Aurea Resort','Aurea Resort',['Hotels','Hoteles'],Array.from({length:15},(_,i)=>['rd-'+(i+1)])],
+ ['Aurea Resort','Aurea Resort',['Hotels','Hoteles'],Array.from({length:17},(_,i)=>['aurea70-'+(i+1)])],
  ['Aguará Plaza','Aguará Plaza',['Retail','Comercial'],[['rd-mall-1'],['rd-mall-2'],['rd-mall-3']]],
  ['Bosque Central','Bosque Central',['Residential','Residencial'],Array.from({length:7},(_,i)=>['modern-house-'+(i+1)])],
  ['Hillside House','Casa en la colina',ext,[[0],["rio-ext-1",null,["Pool terrace","Terraza con piscina"]],["rio-ext-2",null,["Side entrance","Acceso lateral"]],["rio-ext-3",null,["Garden at golden hour","Jardín a la hora dorada"]],["rionegro-1",null,["Living room","Sala"]],["rionegro-2",null,["Dining room","Comedor"]],["rionegro-3",null,["Kitchen","Cocina"]],["rionegro-4",null,["Primary bedroom","Habitación principal"]],["rionegro-5",null,["Walk-in closet","Vestidor"]],["rionegro-6",null,["Primary bathroom","Baño principal"]],["rionegro-7",null,["Home office","Estudio"]],["rionegro-8",null,["TV room","Sala de TV"]]]],
